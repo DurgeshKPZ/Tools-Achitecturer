@@ -1,0 +1,15 @@
+flowchart TD
+
+A[User uploads .txt folder] --> B[Files read using FileReader]
+B --> C[parseTextFile extracts data & units]
+C --> D[Data stored in fileContentsRef]
+D --> E[Selected files merged for plotting]
+E --> F[Available parameters & stats generated]
+F --> G[Processed data prepared for Plotly]
+G --> H[Layout & config created]
+H --> I[Plotly scatter chart rendered]
+
+%% State & UI simplified
+A --> J[User selects files & parameters]
+J --> F
+I --> K[User toggles legend / view updates]

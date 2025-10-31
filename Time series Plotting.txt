@@ -1,0 +1,16 @@
+flowchart TD
+  A[selects folder or files] --> B[FileHandler reads files sequentially]
+  B --> C[Dispatch action: START_PROCESSING]
+  C --> D[Web Worker receives files via postMessage]
+  D --> E[Worker parses and downsamples data]
+  E --> F[Worker sends processed data back to main thread]
+  F --> G[Main thread sends data through WebSocket stream]
+  G --> H[WebSocket emits new data event]
+  H --> I[Plotly renderer updates plots for 2D and 3D views]
+  I --> J[State management updates progress and frame data]
+  J --> K[UI re-renders progress bar and plots]
+  K --> L{User adjusts settings}
+  L -->|Yes| M[Dispatch updated parameters and restart worker]
+  L -->|No| N[Continue streaming data]
+  F --> O[Optional upload processed file to S3]
+  O --> P[Store metadata in application state]

@@ -1,0 +1,18 @@
+flowchart TD
+
+A[Run GUI file] --> B[Select input folder/file .out]
+B --> C[Choose sensors & hysteresis value]
+C --> D[Click 'Run Analysis']
+D --> E[GUI calls core_logic.main function]
+E --> F[core_logic discovers .out files]
+F --> G[Each file processed in parallel with ProcessPoolExecutor]
+G --> I[For each file: parse_out_file]
+
+I --> J[Apply hysteresis_filter]
+J --> K[Apply extract_peaks_valleys]
+K --> L[Perform rainflow counting]
+L --> M[Compute DEL using calculate_del]
+M --> N[Aggregate results for all files]
+N --> O[Generate text summary via write_summary_files]
+O --> P[Return success/failure message to GUI]
+P --> Q[GUI displays analysis complete message]

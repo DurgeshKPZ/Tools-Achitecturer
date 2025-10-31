@@ -1,0 +1,14 @@
+flowchart TD
+    A[" User"] --> B[" Upload .txt File"]
+    B --> C[" handleFileChange() → Reads file using FileReader"]
+    C --> D[" parseFile() → Parses text into structured tables"]
+    D --> E[" handleDownload() → Processes parsed data"]
+    E --> F[" Add new columns: File, Family, AVG Method, Partial Load Factor"]
+    F --> G[" Format and align data for output"]
+    G --> H[" Create Blob and trigger download (filename_family.txt)"]
+    H --> I[" File downloaded successfully"]
+
+    %% UI and state management
+    B --> J[" setMessage() & setDownloading()"]
+    J --> K["  UI updates (Loading / Success / Error states)"]
+

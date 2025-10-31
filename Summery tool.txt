@@ -1,0 +1,33 @@
+flowchart TD
+    %% ==== FILE INPUT ====
+    A[User uploads folder - OUT files] --> B{useDropzone onDrop}
+    B -->|Filters by OUT files| C[UploadedFiles state updated]
+    C -->|Triggers scan| D[scanSelectedFilesForParameters]
+
+    %% ==== PARAMETER EXTRACTION ====
+    D --> E[parseHeaderAndUnits]
+    E --> F[Extract headers and units]
+    F --> G[Update availableColumns and columnUnits]
+
+    %% ==== USER SELECTION ====
+    G --> H{User selects files, parameters, and stats}
+    H -->|Selections stored| I[selectedFilesForCalculation, selectedColumns, selectedStats]
+
+    %% ==== CALCULATION ====
+    I --> J[handleCalculateData]
+    J --> K[Loop over selected files]
+    K --> L[calculateStatsInChunks]
+    L --> M[Update minMaxDataAllFiles - stats for each file]
+
+    %% ==== EXPORT ====
+    M -->|Export to Excel| N[exportToExcel]
+    M -->|Export to Text| O[exportToTextFile]
+    M -->|Export Summary| P[exportSummaryFile]
+
+    %% ==== OUTPUT ====
+    N --> Q[Generates Stats_summary.xlsx]
+    O --> R[Generates Stats_stat.txt]
+    P --> S[Generates Stats_summary.txt]
+
+    %% ==== UI FLOW ====
+    A:::ui --> B:::logic --> C:::state --> D:::logic --> E:::logic --> F:::state --> G:::state --> H:::ui --> I:::state --> J:::logic --> K:::logic --> L:::logic --> M:::state --> N:::export --> O:::export --> P:::export --> Q:::output --> R:::output --> S:::output

@@ -1,0 +1,33 @@
+flowchart TD
+  %% ===== FRONTEND =====
+  A[selects folder or files] --> B[Frontend calls /files/list-folder API]
+  B --> C[Backend lists .out files and returns file paths]
+  C --> D[Frontend stores file list in state]
+
+  D --> E[Frontend requests /files/headers for each file]
+  E --> F[Backend streams file headers and units]
+  F --> G[Frontend updates available columns in state]
+
+  G --> H[User selects columns to plot]
+  H --> I[Frontend requests /data/plot with selected columns]
+
+  %% ===== BACKEND =====
+  I --> J[Backend streams file line by line]
+  J --> K[Backend extracts Time and Target Column]
+  K --> L[Backend applies LTTB downsampling]
+  L --> M[Backend returns downsampled data arrays]
+
+  %% ===== FRONTEND PLOTTING =====
+  M --> N[Frontend receives data and updates local state]
+  N --> O[Plotly renders  plots]
+  O --> P[UI displays charts, progress, and messages]
+
+  %% ===== USER INTERACTION LOOP =====
+  P --> Q{Any changes ?}
+  Q -->|Yes| R[Frontend dispatches new parameters and restarts process]
+  Q -->|No| S[Continue displaying live plots]
+  R -->K
+
+  %% ===== OPTIONAL FILE UPLOAD =====
+  M --> T[Optional upload processed data ]
+  T --> U[Backend stores metadata and updates state]
